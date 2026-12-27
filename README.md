@@ -2345,6 +2345,7 @@ single call. Image downloads require HTTPS on port 443 without embedded credenti
 is allowed, and its destination must meet the same requirements. Private or reserved network
 destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/images`

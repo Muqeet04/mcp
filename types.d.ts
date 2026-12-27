@@ -4113,6 +4113,7 @@ single call. Image downloads require HTTPS on port 443 without embedded credenti
 is allowed, and its destination must meet the same requirements. Private or reserved network
 destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
    */
   "ecommerce_products_upload-and-attach-image": {
     params: {
@@ -4138,10 +4139,17 @@ accepted. Provide either this or object_name.
        */
       object_name?: string;
       /**
-       * When true, the image becomes the product's thumbnail (primary image). When omitted, it becomes the
-thumbnail only if the product does not have one yet.
+       * When true, the image becomes the product's thumbnail (primary image). When omitted and variant_ids is
+not sent, it becomes the thumbnail only if the product does not have one yet.
        */
       is_thumbnail?: boolean;
+      /**
+       * IDs of up to 100 of the product's variants, without duplicates. When sent, the image becomes the
+image_url of these variants, replacing the one they had, and the product's gallery and thumbnail
+stay as they are. If any variant does not belong to the product, nothing changes and the call
+returns 404. Cannot be combined with is_thumbnail: true.
+       */
+      variant_ids?: array;
     };
     response: any; // Response structure will depend on the API
   };

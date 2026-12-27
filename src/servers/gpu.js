@@ -3,4 +3,4 @@
 import { startServer } from '../core/runtime.js';
 import tools from '../core/tools/gpu.js';
 
-startServer({ name: 'hostinger-gpu-mcp', version: '13.1.1', tools });
+startServer({ name: 'hostinger-gpu-mcp', version: '13.2.0', tools });

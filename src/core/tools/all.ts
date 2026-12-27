@@ -7804,7 +7804,7 @@ const tools: OpenApiTool[] = [
       "idempotentHint": false,
       "openWorldHint": true
     },
-    "description": "Fetch a raster image (JPEG, PNG, GIF or WebP, max 15MB) from a URL and attach it to a product in a\nsingle call. Image downloads require HTTPS on port 443 without embedded credentials. At most one redirect\nis allowed, and its destination must meet the same requirements. Private or reserved network\ndestinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned\nand validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.",
+    "description": "Fetch a raster image (JPEG, PNG, GIF or WebP, max 15MB) from a URL and attach it to a product in a\nsingle call. Image downloads require HTTPS on port 443 without embedded credentials. At most one redirect\nis allowed, and its destination must meet the same requirements. Private or reserved network\ndestinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned\nand validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.\nSet variant_ids to make it the image of those variants instead of adding it to the product's gallery.",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/images",
     "inputSchema": {
@@ -7830,7 +7830,17 @@ const tools: OpenApiTool[] = [
         },
         "is_thumbnail": {
           "type": "boolean",
-          "description": "When true, the image becomes the product's thumbnail (primary image). When omitted, it becomes the\nthumbnail only if the product does not have one yet."
+          "description": "When true, the image becomes the product's thumbnail (primary image). When omitted and variant_ids is\nnot sent, it becomes the thumbnail only if the product does not have one yet."
+        },
+        "variant_ids": {
+          "type": "array",
+          "description": "IDs of up to 100 of the product's variants, without duplicates. When sent, the image becomes the\nimage_url of these variants, replacing the one they had, and the product's gallery and thumbnail\nstay as they are. If any variant does not belong to the product, nothing changes and the call\nreturns 404. Cannot be combined with is_thumbnail: true.",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "description": "variant_ids parameter"
+          }
         }
       },
       "required": [
@@ -7847,7 +7857,8 @@ const tools: OpenApiTool[] = [
     "bodyParameters": [
       "image_url",
       "object_name",
-      "is_thumbnail"
+      "is_thumbnail",
+      "variant_ids"
     ]
   },
   {
