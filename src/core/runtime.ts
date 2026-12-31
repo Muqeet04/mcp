@@ -149,7 +149,8 @@ class MCPServer {
     const headers: Record<string, string> = {};
     if (headerStr) {
       headerStr.split(",").forEach((header) => {
-        const [key, value] = header.split(":");
+        const [key, ...parts] = header.split(":");
+        const value = parts.join(":");
         if (key && value) headers[key.trim()] = value.trim();
       });
     }
